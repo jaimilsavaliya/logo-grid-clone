@@ -43,4 +43,4 @@ Measured layout boxes match the original, for example: workspace columns 1004 / 
 
 ## Not copied, on purpose
 
-The original's 3.25 MB minified bundle and 842 KB CSS weren't copied. All the code here is new; the original was used only as a reference for layout, behaviour and grid maths. There are no accounts or payments, and Pro tags are shown but nothing is locked. The One Design name and mark are kept only to make the study clone faithful; this project isn't affiliated with One Design.
+The original's 3.25 MB minified bundle and 842 KB CSS weren't copied. All the code here is new; the original was used only as a reference for layout, behaviour and grid maths. There are no accounts or payments, and Upgrade/Pro labels have been removed so everything is free and unlocked. The One Design name and mark are kept only to make the study clone faithful; this project isn't affiliated with One Design.

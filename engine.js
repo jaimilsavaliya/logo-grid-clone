@@ -47,16 +47,16 @@
 
   /* ---------- the 27 grids (+ None) ---------- */
   const GRIDS = [
-    { id: 'none', name: 'None', free: true, density: { min: 1, max: 1, value: 1, label: 'Cells across' }, make: () => [] },
-    { id: 'square', name: 'Square', free: true, turns: true, density: { min: 2, max: 48, value: 8, label: 'Cells across' }, make: n => squares(n) },
-    { id: 'cross', name: 'Square and diagonals', free: true, turns: true, density: { min: 2, max: 32, value: 6, label: 'Cells across' },
+    { id: 'none', name: 'None', density: { min: 1, max: 1, value: 1, label: 'Cells across' }, make: () => [] },
+    { id: 'square', name: 'Square', turns: true, density: { min: 2, max: 48, value: 8, label: 'Cells across' }, make: n => squares(n) },
+    { id: 'cross', name: 'Square and diagonals', turns: true, density: { min: 2, max: 32, value: 6, label: 'Cells across' },
       make: n => [...squares(n), ...family(Math.PI / 4, N / n * Math.SQRT1_2, 0), ...family(-Math.PI / 4, N / n * Math.SQRT1_2, 0)] },
-    { id: 'triangle', name: 'Triangles', free: true, turns: true, density: { min: 2, max: 40, value: 7, label: 'Triangles across' }, angle: { min: 30, max: 90, value: 60 },
+    { id: 'triangle', name: 'Triangles', turns: true, density: { min: 2, max: 40, value: 7, label: 'Triangles across' }, angle: { min: 30, max: 90, value: 60 },
       make: (n, a = 60) => a === 60 ? triangles(N / n) : vectorLattice([N / n, 0], [N / n * Math.cos(rad(a)), -(N / n) * Math.sin(rad(a))], true) },
-    { id: 'hex', name: 'Hexagons', free: true, turns: true, density: { min: 2, max: 28, value: 5, label: 'Hexagons across' }, make: n => hexagons(N / n / Math.sqrt(3)) },
-    { id: 'diamond', name: 'Diamonds', free: true, turns: true, density: { min: 2, max: 40, value: 7, label: 'Diamonds across' }, angle: { min: 30, max: 150, value: 90 },
+    { id: 'hex', name: 'Hexagons', turns: true, density: { min: 2, max: 28, value: 5, label: 'Hexagons across' }, make: n => hexagons(N / n / Math.sqrt(3)) },
+    { id: 'diamond', name: 'Diamonds', turns: true, density: { min: 2, max: 40, value: 7, label: 'Diamonds across' }, angle: { min: 30, max: 150, value: 90 },
       make: (n, a = 90) => { const h = N / n / 2, v = h * Math.tan(rad(a / 2)); return vectorLattice([h, v], [h, -v], false); } },
-    { id: 'brick', name: 'Bricks', free: true, turns: true, density: { min: 2, max: 32, value: 6, label: 'Rows' },
+    { id: 'brick', name: 'Bricks', turns: true, density: { min: 2, max: 32, value: 6, label: 'Rows' },
       make: n => { const s = N / n, out = [...family(0, s, n % 2 ? 0.5 : 0)], m = n + 2;
         for (let r = -m; r < n + m; r++) for (let c = -m; c <= n + m; c++) { const x = (c + (r % 2 ? 0.5 : 0)) * s * 2 - s / 2; out.push(S([x, r * s], [x, (r + 1) * s])); }
         return out; } },

@@ -25,7 +25,7 @@
   let S = load(LS_KEY) || defaults();
   S = Object.assign(defaults(), S);
   const ui = Object.assign({ tool: 'build', dark: true, noGrid: false, zoom: 0.8, ox: 0, oy: 0, rail: 'grids', sel: null,
-    fmt: 'svg', size: 1080, exportGrid: false, proHidden: false, panelHidden: false, tbLeft: false, side: 'tool' }, load(UI_KEY) || {});
+    fmt: 'svg', size: 1080, exportGrid: false, panelHidden: false, tbLeft: false, side: 'tool' }, load(UI_KEY) || {});
   ui.sel = null;
   const favs = new Set(load(FAV_KEY) || []);
 
@@ -735,7 +735,6 @@
     if (ui.rail === 'logo') { S.exportMode = 'logo'; S.bg = 'none'; S.bgColour = '#ffffff'; S.room = 12; }
     renderFills(); syncPanel(); renderShapes(); commit(); toast(`${RAIL_TITLES[ui.rail]} reset`);
   });
-  $('#proClose').addEventListener('click', () => { ui.proHidden = true; $('#proCard').hidden = true; saveUI(); });
 
   /* ---------- grid 2 / shapes buttons / logo actions ---------- */
   $('#addGrid2').addEventListener('click', () => { S.layers.push(defaultLayer('square', 4)); S.layers[1].turn = 45; renderGrid(); rebuild(); syncPanel(); commit(); });
@@ -778,7 +777,7 @@
     const q = $('#gridSearch').value.trim().toLowerCase(), cur = S.layers[sheetLayer]?.grid;
     const list = GRIDS.filter(g => !q || g.name.toLowerCase().includes(q));
     const card = g => `<div class="pick"><button data-pick="${g.id}" type="button" class="pick-btn" aria-pressed="${g.id === cur}" aria-label="${g.name}" title="${g.name}">${thumbSVG(g.id)}</button>
-      <span class="pick-meta"><span class="pick-name" title="${g.name}">${g.name}</span>${g.free ? '' : '<span class="pro-tag">Pro</span>'}<button type="button" class="star" aria-pressed="${favs.has(g.id)}" aria-label="Star ${g.name}" data-star="${g.id}"><svg viewBox="0 0 24 24"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/></svg></button></span></div>`;
+      <span class="pick-meta"><span class="pick-name" title="${g.name}">${g.name}</span><button type="button" class="star" aria-pressed="${favs.has(g.id)}" aria-label="Star ${g.name}" data-star="${g.id}"><svg viewBox="0 0 24 24"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/></svg></button></span></div>`;
     const starred = list.filter(g => favs.has(g.id));
     let html = '';
     if (starred.length) html += `<section class="sheet-sec"><h3>Starred</h3><div class="pick-grid">${starred.map(card).join('')}</div></section>`;
@@ -1034,24 +1033,23 @@
 
   /* ================= tools menus / footer ================= */
   const TOOLS = {
-    Brand: [['backdrop', 'Backdrop', 'Backgrounds in your colors, for every post.'], ['pixel-lab', 'Pixel Lab', 'Any photo as pixel art, a dither, a halftone or ASCII.'], ['bento', 'Bento*', 'Photos, numbers and color in one grid.'], ['logo-grid', 'Logo Grid', 'Build a logo on a grid, cell by cell.'], ['store-shots', 'Store Shots*', 'Screenshots that sell the app.'], ['qr-studio', 'QR Studio', 'Codes that look like you, and still scan.'], ['vector-trace', 'Vector Trace', 'Pixels in, paths out.'], ['watermark', 'Watermark', 'Sign your work in one pass.'], ['icon-pack', 'Icon Pack', 'One logo, every icon.'], ['screen-frame', 'Screen Frame*', 'Screenshots, dressed to share.'], ['palette', 'Palette', 'The colors in any picture.'], ['logo-package', 'Logo Package*', 'A master logo, ready to hand over.'], ['stamp-maker', 'Stamp Maker', 'Any picture, made a stamp.'], ['stat-shot', 'Stat Shot', 'Milestones worth sharing.']],
-    Optimize: [['compress', 'Compress', 'Smaller files, same picture.'], ['resize', 'Resize', 'Exact sizes for every channel.'], ['cutout', 'Cutout', 'Lift the subject off the background.'], ['magic-eraser', 'Magic Eraser', 'Brush it away. It was never there.'], ['format-switch', 'Convert', 'The right format for the job.'], ['multi-crop', 'Multi Crop*', 'One folder. Every size you need.'], ['batch-rename', 'Batch Rename', 'Every file, named the same way.'], ['grid-slide', 'Grid & Slide*', 'One image, many posts.']],
+    Brand: [['backdrop', 'Backdrop', 'Backgrounds in your colors, for every post.'], ['pixel-lab', 'Pixel Lab', 'Any photo as pixel art, a dither, a halftone or ASCII.'], ['bento', 'Bento', 'Photos, numbers and color in one grid.'], ['logo-grid', 'Logo Grid', 'Build a logo on a grid, cell by cell.'], ['store-shots', 'Store Shots', 'Screenshots that sell the app.'], ['qr-studio', 'QR Studio', 'Codes that look like you, and still scan.'], ['vector-trace', 'Vector Trace', 'Pixels in, paths out.'], ['watermark', 'Watermark', 'Sign your work in one pass.'], ['icon-pack', 'Icon Pack', 'One logo, every icon.'], ['screen-frame', 'Screen Frame', 'Screenshots, dressed to share.'], ['palette', 'Palette', 'The colors in any picture.'], ['logo-package', 'Logo Package', 'A master logo, ready to hand over.'], ['stamp-maker', 'Stamp Maker', 'Any picture, made a stamp.'], ['stat-shot', 'Stat Shot', 'Milestones worth sharing.']],
+    Optimize: [['compress', 'Compress', 'Smaller files, same picture.'], ['resize', 'Resize', 'Exact sizes for every channel.'], ['cutout', 'Cutout', 'Lift the subject off the background.'], ['magic-eraser', 'Magic Eraser', 'Brush it away. It was never there.'], ['format-switch', 'Convert', 'The right format for the job.'], ['multi-crop', 'Multi Crop', 'One folder. Every size you need.'], ['batch-rename', 'Batch Rename', 'Every file, named the same way.'], ['grid-slide', 'Grid & Slide', 'One image, many posts.']],
     Privacy: [['blur-faces', 'Blur Faces', 'Share the moment, not the people.'], ['metadata-cleaner', 'Metadata Cleaner', 'Share the picture, not the location.'], ['screen-redact', 'Screen Redact', 'Hide the details, keep the picture.'], ['link-lock', 'Link Lock', 'A link that needs a password.']],
     Documents: [['pdf-toolkit', 'PDF Toolkit', 'Every page where you want it.'], ['pdf-info', 'PDF Info', 'What’s inside a PDF, at a glance.']],
     Folders: [['tools/video', 'Video / Audio', '11 tools']],
   };
-  const toolName = n => n.replace('*', '') + (n.endsWith('*') ? ' <span class="pro-tag">Pro</span>' : '');
-  const initials = n => n.replace('*', '').split(/[\s/&]+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2);
+  const initials = n => n.split(/[\s/&]+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2);
   function buildToolsMenus() {
     const cats = Object.keys(TOOLS);
     $('.tm-tabs').innerHTML = cats.map((c, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-cat="${c}">${c}<span>${TOOLS[c].length}</span></button>`).join('') + `<div class="tm-foot"><a href="https://one.design/tools" target="_blank" rel="noopener">All 28 tools →</a><span><span class="dot"></span>Everything runs on this device</span></div>`;
-    $('.tm-panels').innerHTML = cats.map((c, i) => `<ul data-cat="${c}" ${i ? 'hidden' : ''}>${TOOLS[c].map(([href, n, d]) => `<li><a href="https://one.design/${href}" target="_blank" rel="noopener" ${href === 'logo-grid' ? 'aria-current="page"' : ''}><span class="tm-ico">${initials(n)}</span><span><b>${toolName(n)}</b><small>${d}</small></span></a></li>`).join('')}</ul>`).join('');
+    $('.tm-panels').innerHTML = cats.map((c, i) => `<ul data-cat="${c}" ${i ? 'hidden' : ''}>${TOOLS[c].map(([href, n, d]) => `<li><a href="https://one.design/${href}" target="_blank" rel="noopener" ${href === 'logo-grid' ? 'aria-current="page"' : ''}><span class="tm-ico">${initials(n)}</span><span><b>${n}</b><small>${d}</small></span></a></li>`).join('')}</ul>`).join('');
     $('.tm-tabs').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; $$('.tm-tabs [data-cat]').forEach(x => x.setAttribute('aria-selected', x === b)); $$('.tm-panels ul').forEach(u => (u.hidden = u.dataset.cat !== b.dataset.cat)); });
     $('.tm-tabs').addEventListener('pointerover', e => { const b = e.target.closest('[data-cat]'); if (b) b.click(); });
     $('#toolsMenuBtn').addEventListener('click', e => { e.stopPropagation(); const m = $('#tools-mega'), open = m.hidden; hideMenus(); m.hidden = !open; $('#toolsMenuBtn').setAttribute('aria-expanded', open); });
-    $('#sideTools').innerHTML = cats.map(c => `<div><h3>${c}</h3>${TOOLS[c].map(([href, n, d]) => `<a href="https://one.design/${href}" target="_blank" rel="noopener" ${href === 'logo-grid' ? 'aria-current="page"' : ''}><span class="tm-ico">${initials(n)}</span><span>${toolName(n)}<small>${d}</small></span></a>`).join('')}</div>`).join('');
-    $('#footer').innerHTML = `<div class="foot-cols">${['Brand', 'Optimize', 'Privacy', 'Documents'].map(c => `<div><h2>${c}</h2>${TOOLS[c].map(([href, n]) => `<a href="https://one.design/${href}" target="_blank" rel="noopener">${n.replace('*', '')}</a>`).join('')}</div>`).join('')}
-      <div><h2>One Design</h2><a href="https://one.design/tools" target="_blank" rel="noopener">All tools</a><a href="https://one.design/pricing" target="_blank" rel="noopener">Pricing</a><a href="https://one.design/logo-grid.md" target="_blank" rel="noopener">This page as text</a></div></div>
+    $('#sideTools').innerHTML = cats.map(c => `<div><h3>${c}</h3>${TOOLS[c].map(([href, n, d]) => `<a href="https://one.design/${href}" target="_blank" rel="noopener" ${href === 'logo-grid' ? 'aria-current="page"' : ''}><span class="tm-ico">${initials(n)}</span><span>${n}<small>${d}</small></span></a>`).join('')}</div>`).join('');
+    $('#footer').innerHTML = `<div class="foot-cols">${['Brand', 'Optimize', 'Privacy', 'Documents'].map(c => `<div><h2>${c}</h2>${TOOLS[c].map(([href, n]) => `<a href="https://one.design/${href}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>`).join('')}
+      <div><h2>One Design</h2><a href="https://one.design/tools" target="_blank" rel="noopener">All tools</a><a href="https://one.design/logo-grid.md" target="_blank" rel="noopener">This page as text</a></div></div>
       <div class="foot-base"><span>Logo Grid · OD-077 · Brand. Everything runs on this device; your files never leave it.</span><span>A study clone of one.design/logo-grid. Not affiliated with One Design.</span></div>`;
   }
 
@@ -1061,7 +1059,6 @@
     $$('.seg-field').forEach(buildSeg);
     bindColours(); setupExport(); buildToolsMenus();
     setRail(ui.rail || 'grids'); setSide('tool'); setTool('build'); applyTbPos();
-    if (ui.proHidden) $('#proCard').hidden = true;
     if (ui.panelHidden) togglePanel(true);
     renderGrid(); rebuild('now'); renderFills(); syncPanel(); applyView(); positionSideTabs();
     lastSnap = snap(); updateHistBtns();
