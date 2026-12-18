@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Logo maker on a grid: build a logo cell by cell, as SVG | One Design</title>
+<meta name="description" content="Pick a logo grid, from squares and circles to golden-ratio and hexagons, stack more or draw your own lines and circles, and fill the cells with Shape Builder. Cells of one color join into clean shapes, ready as SVG or PNG." />
+<meta name="theme-color" content="#040404" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 126 91'%3E%3Crect width='126' height='91' rx='20' fill='%23040404'/%3E%3Cpath fill='%23f1f1f1' fill-rule='evenodd' d='M45.7 13.9c.7 1.3 2 2.1 3.5 2.1h48.3c15.5 0 28 12.5 28 28v18.9c0 15.4-12.5 28-28 28h-7.8c-1.5 0-2.8-.8-3.5-2.1l-6.4-11.8c-.7-1.3-2-2.1-3.5-2.1H28C12.5 74.9 0 62.3 0 46.9V28C0 12.5 12.5 0 28 0h7.8c1.5 0 2.8.8 3.5 2.1l6.4 11.8ZM28 20c-4.4 0-8 3.6-8 8v18.9c0 4.4 3.6 8 8 8h37.5c1.5 0 2.8.8 3.5 2.1l6.4 11.8c.7 1.3 2 2.1 3.5 2.1h18.6c4.4 0 8-3.6 8-8V44c0-4.4-3.6-8-8-8H60c-1.5 0-2.8-.8-3.5-2.1l-6.4-11.8c-.7-1.3-2-2.1-3.5-2.1H28Z'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Inter:wght@400;500;550;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="root"><div class="app-shell">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ================= TOP BAR ================= -->
+<header class="topbar is-tool">
+  <a class="brand" href="https://one.design/tools" aria-label="See all tools" target="_blank" rel="noopener">
+    <svg class="brand-mark" viewBox="0 0 126 91" aria-hidden="true"><path fill-rule="evenodd" d="M45.6971 13.9059C46.3964 15.1962 47.7463 16 49.2139 16H97.5342C112.998 16.0002 125.534 28.5363 125.534 44V62.8574C125.534 78.3213 112.998 90.8572 97.5342 90.8574H89.7549C88.2873 90.8574 86.9375 90.0536 86.2382 88.7633L79.837 76.9516C79.1377 75.6612 77.7879 74.8574 76.3203 74.8574H28C12.5363 74.8572 0.00017009 62.3211 0 46.8574V28C2.06174e-06 12.5362 12.5362 0.000197928 28 0H35.7792C37.2469 0 38.5967 0.803775 39.296 2.09415L45.6971 13.9059ZM28 20L27.5879 20.0107C23.3613 20.2254 20 23.7201 20 28V46.8574C20.0002 51.1372 23.3614 54.633 27.5879 54.8477L28 54.8574H65.5098C66.9774 54.8574 68.3272 55.6611 69.0265 56.9514L75.4286 68.7634C76.1279 70.0537 77.4776 70.8574 78.9452 70.8574H97.5342L97.9463 70.8467C102.173 70.632 105.534 67.1373 105.534 62.8574V44C105.534 39.7202 102.173 36.2244 97.9463 36.0098L97.5342 36H60.0243C58.5567 36 57.207 35.1963 56.5077 33.906L50.1056 22.094C49.4063 20.8037 48.0565 20 46.5889 20H28Z"/></svg>
+    <span class="brand-word">One Design</span>
+  </a>
+  <span class="tb-title">
+    <button type="button" class="tb-tool-btn" id="toolsMenuBtn" aria-haspopup="true" aria-expanded="false">Logo Grid <svg class="ico ico-xs" viewBox="0 0 24 24"><path d="M6 9l6 6l6 -6"/></svg></button>
+    <div id="tools-mega" class="tools-mega" hidden>
+      <div class="tm-grid">
+        <div class="tm-tabs" role="tablist" aria-orientation="vertical" aria-label="Categories"></div>
+        <div class="tm-panels"></div>
+      </div>
+    </div>
+  </span>
+  <div class="tb-status">
+    <div class="doc-title">
+      <button type="button" class="doc-name" id="docNameBtn" aria-haspopup="menu" aria-expanded="false" title="Save, rename or open a design"><span id="docName">Untitled design</span><svg class="ico ico-xs" viewBox="0 0 24 24"><path d="M6 9l6 6l6 -6"/></svg></button>
+      <div class="menu" id="docMenu" role="menu" hidden></div>
+    </div>
+  </div>
+  <div class="tb-actions">
+    <div class="more-wrap">
+      <button type="button" class="btn btn-ghost more-trigger" id="moreBtn" aria-haspopup="menu" aria-expanded="false" aria-label="More: share, send to another tool" title="Share, or send to another tool"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></svg></button>
+      <div class="menu menu-right" id="moreMenu" role="menu" hidden></div>
+    </div>
+    <div class="export-wrap">
+      <button type="button" class="btn btn-primary export-main" id="exportBtn" aria-haspopup="true" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4l0 12"/></svg><span class="btn-label">Export</span></button>
+      <div class="export-menu" id="exportMenu" role="dialog" aria-modal="true" aria-labelledby="export-dialog-h" hidden>
+        <div class="export-dialog-head"><h2 id="export-dialog-h">Export</h2><button type="button" class="icon-btn" data-close="exportMenu" aria-label="Close"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg></button></div>
+        <div class="export-menu-opts">
+          <fieldset class="field"><legend class="field-label">Format</legend>
+            <ul class="check-list" role="radiogroup" id="fmtList"></ul>
+          </fieldset>
+          <fieldset class="field" id="sizeField"><legend class="field-label">Size</legend>
+            <div class="seg" id="sizeSeg" data-name="size"></div>
+          </fieldset>
+          <fieldset class="field"><legend class="field-label">Grid lines in the export</legend>
+            <div class="seg" id="gridLinesSeg" data-name="gridLines"></div>
+          </fieldset>
+          <p class="export-note" id="exportNote"></p>
+        </div>
+        <button type="button" class="btn btn-primary export-go" id="exportGo"><svg class="ico" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4l0 12"/></svg>Export</button>
+      </div>
+    </div>
+    <a class="btn upgrade-btn" href="https://one.design/pricing" target="_blank" rel="noopener"><span class="upgrade-word">Upgrade</span></a>
+  </div>
+</header>
+
+<!-- ================= MAIN ================= -->
+<main id="main" tabindex="-1" class="tool-page is-studio">
+  <div class="tool-head sr-only">
+    <div class="card-meta"><span>Local</span>·<span>Brand</span></div>
+    <h1>Logo Grid</h1>
+    <div class="tool-desc">Pick a logo grid, from squares and circles to golden-ratio and hexagons, stack more or draw your own lines and circles, and fill the cells with Shape Builder. Cells of one color join into clean shapes, ready as SVG or PNG.</div>
+  </div>
+
+  <div class="workspace has-rail" id="workspace" data-rail-tab="grids">
+    <!-- ===== canvas column ===== -->
+    <div class="ws-col ws-col-right">
+      <section class="ws-export" aria-label="Canvas bar">
+        <div class="studio-dock">
+          <div class="zoom-wrap">
+            <button type="button" class="zm-btn" id="zoomBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Zoom"><span id="zoomLabel">80%</span><svg class="ico ico-xs" viewBox="0 0 24 24"><path d="M6 9l6 6l6 -6"/></svg></button>
+            <div class="menu" id="zoomMenu" role="menu" hidden></div>
+          </div>
+          <span class="dock-history">
+            <button type="button" class="dock-btn" id="undoBtn" disabled aria-label="Undo" data-tip="Undo  Ctrl+Z"><svg class="ico" viewBox="0 0 24 24"><path d="M9 14l-4 -4l4 -4"/><path d="M5 10h11a4 4 0 1 1 0 8h-1"/></svg></button>
+            <button type="button" class="dock-btn" id="redoBtn" disabled aria-label="Redo" data-tip="Redo  Ctrl+Shift+Z"><svg class="ico" viewBox="0 0 24 24"><path d="M15 14l4 -4l-4 -4"/><path d="M19 10h-11a4 4 0 1 0 0 8h1"/></svg></button>
+          </span>
+        </div>
+        <div class="bar-actions">
+          <span class="pill-group">
+            <button type="button" class="pg-btn is-on" id="gridToggle" aria-pressed="true" aria-label="Hide grid" data-tip="Hide grid (')"><svg class="ico" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></button>
+          </span>
+          <span class="pill-group" role="group" aria-label="Mirror">
+            <button type="button" class="pg-btn" id="mirrorX" aria-pressed="false" aria-label="Mirror left and right" data-tip="Mirror left and right"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M16 7v10h5l-5 -10"/><path d="M8 7v10h-5l5 -10"/></svg></button>
+            <button type="button" class="pg-btn" id="mirrorY" aria-pressed="false" aria-label="Mirror top and bottom" data-tip="Mirror top and bottom"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12h18"/><path d="M7 16h10v5l-10 -5"/><path d="M7 8h10v-5l-10 5"/></svg></button>
+            <span class="spin-wrap">
+              <button type="button" class="pg-btn" id="spinBtn" aria-pressed="false" aria-haspopup="true" aria-expanded="false" aria-label="Turn copies round the middle" data-tip="Turn copies round the middle"><svg class="ico" viewBox="0 0 24 24"><path d="M12 16h4v4"/><path d="M19.458 11.042c.86 -2.366 .722 -4.58 -.6 -5.9c-2.272 -2.274 -7.185 -1.045 -10.973 2.743c-3.788 3.788 -5.017 8.701 -2.744 10.974c2.227 2.226 6.987 1.093 10.74 -2.515"/></svg><b class="spin-n" id="spinN"></b></button>
+              <div class="menu" id="spinMenu" role="menu" hidden></div>
+            </span>
+          </span>
+          <span class="pill-group" role="group" aria-label="Canvas">
+            <button type="button" class="pg-btn" id="lightCanvas" aria-pressed="false" aria-label="Light canvas" data-tip="Light canvas"><svg class="ico" viewBox="0 0 24 24"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/></svg></button>
+            <button type="button" class="pg-btn is-on" id="darkCanvas" aria-pressed="true" aria-label="Dark canvas" data-tip="Dark canvas"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008"/></svg></button>
+          </span>
+        </div>
+        <div class="dock-right">
+          <div class="dock-help">
+            <button type="button" class="dock-btn" id="keysBtn" aria-expanded="false" aria-label="Canvas shortcuts" data-tip="Canvas shortcuts"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 16v.01"/><path d="M12 13a2 2 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483"/></svg></button>
+            <div class="keys-pop" id="keysPop" hidden></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ws-preview" aria-label="Preview">
+        <div class="lg-editor" id="editor">
+          <div class="zp-port" id="port" tabindex="0" role="group" aria-label="The logo grid. Plus and minus zoom, 0 is actual size.">
+            <div class="zp-content" id="zpContent">
+              <div class="lg-stage" id="stage">
+                <div class="stage-bg" id="stageBg" aria-hidden="true"></div>
+                <svg class="grid-svg" id="gridSvg" aria-hidden="true"><path id="gridPath" fill="none" stroke="#8a8f98" vector-effect="non-scaling-stroke"/><path id="grid2Path" fill="none" stroke="#8a8f98" vector-effect="non-scaling-stroke"/></svg>
+                <svg class="logo-svg" id="logoSvg" viewBox="0 0 1000 1000" aria-hidden="true">
+                  <g id="fillsG"></g>
+                  <path id="frameRect" fill="none" stroke="#8a8f98" stroke-opacity=".25" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>
+                  <g id="shapesG"></g>
+                  <path id="hoverFill" fill-rule="evenodd"/>
+                  <path id="symGuides" fill="none" stroke="#2f6bff" stroke-opacity=".8" stroke-width="1.25" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/>
+                  <path id="hoverLine" fill="none" stroke="#2f6bff" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+                  <g id="handlesG"></g>
+                </svg>
+              </div>
+            </div>
+            <div class="busy" id="busy" hidden><span></span>Building cells…</div>
+          </div>
+          <div class="canvas-tools" id="canvasTools" role="toolbar" aria-label="Tools" aria-orientation="vertical">
+            <button type="button" class="canvas-tool" data-tool="select" aria-pressed="false" aria-label="Select (V)" data-tip="Select (V)" data-tip-pos="left"><svg class="ico" viewBox="0 0 24 24"><path d="M7.904 17.563a1.2 1.2 0 0 0 2.228 .308l2.09 -3.093l4.907 4.907a1.067 1.067 0 0 0 1.509 0l1.047 -1.047a1.067 1.067 0 0 0 0 -1.509l-4.907 -4.907l3.113 -2.09a1.2 1.2 0 0 0 -.309 -2.228l-13.582 -3.904l3.904 13.563"/></svg></button>
+            <button type="button" class="canvas-tool" data-tool="hand" aria-pressed="false" aria-label="Hand (H)" data-tip="Hand (H)" data-tip-pos="left"><svg class="ico" viewBox="0 0 24 24"><path d="M8 13v-7.5a1.5 1.5 0 0 1 3 0v6.5"/><path d="M11 5.5v-2a1.5 1.5 0 1 1 3 0v8.5"/><path d="M14 5.5a1.5 1.5 0 0 1 3 0v6.5"/><path d="M17 7.5a1.5 1.5 0 0 1 3 0v8.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47"/></svg></button>
+            <span class="canvas-tools-sep" aria-hidden="true"></span>
+            <button type="button" class="canvas-tool is-on" data-tool="build" aria-pressed="true" aria-label="Shape Builder (M)" data-tip="Shape Builder (M)" data-tip-pos="left"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2 -2h7a2 2 0 0 1 2 2v7a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2z"/><path d="M9 15a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"/><path d="M15 9.05a6 6 0 0 0 -5.95 5.95h3.95a2 2 0 0 0 2 -2z" fill="currentColor" stroke="none"/></svg></button>
+            <button type="button" class="canvas-tool" data-tool="erase" aria-pressed="false" aria-label="Erase (E)" data-tip="Erase (E)" data-tip-pos="left"><svg class="ico" viewBox="0 0 24 24"><path d="M19 20h-10.5l-4.21 -4.3a1 1 0 0 1 0 -1.41l10 -10a1 1 0 0 1 1.41 0l5 5a1 1 0 0 1 0 1.41l-9.2 9.3"/><path d="M18 13.3l-6.3 -6.3"/></svg></button>
+            <span class="canvas-tools-sep" aria-hidden="true"></span>
+            <button type="button" class="canvas-tool" data-tool="line" aria-pressed="false" aria-label="Line (L)" data-tip="Line (L)" data-tip-pos="left"><svg class="ico" viewBox="0 0 24 24"><path d="M4 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M16 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M7.5 16.5l9 -9"/></svg></button>
+            <button type="button" class="canvas-tool" data-tool="rect" aria-pressed="false" aria-label="Rectangle (R)" data-tip="Rectangle (R)" data-tip-pos="left"><svg class="ico" viewBox="0 0 24 24"><path d="M4 4h16v16h-16z"/></svg></button>
+            <button type="button" class="canvas-tool" data-tool="tri" aria-pressed="false" aria-label="Triangle (T)" data-tip="Triangle (T)" data-tip-pos="left"><svg class="ico" viewBox="0 0 24 24"><path d="M12 4.5l8.5 15h-17z"/></svg></button>
+            <button type="button" class="canvas-tool" data-tool="circle" aria-pressed="false" aria-label="Circle (O)" data-tip="Circle (O)" data-tip-pos="left"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/></svg></button>
+            <span class="canvas-tools-sep" aria-hidden="true"></span>
+            <button type="button" class="canvas-tool" id="toolbarPos" aria-label="Toolbar position" data-tip="Toolbar position" data-tip-pos="left"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2" width="13" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.25"/><rect id="tbPosBar" x="11" y="4" width="1.75" height="8" rx=".875" fill="currentColor"/></svg></button>
+          </div>
+        </div>
+      </section>
+
+      <div class="stats-row studio-stats">
+        <dl class="stats">
+          <div><dt>Filled</dt><dd id="statFilled">0 cells</dd></div>
+          <div><dt>Grid</dt><dd id="statGrid">Square and diagonals</dd></div>
+        </dl>
+        <div class="studio-stats-end">
+          <button type="button" class="btn btn-small btn-ghost" id="howtoBtn" aria-haspopup="dialog"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/></svg><span>How to</span></button>
+          <button type="button" class="studio-report" id="feedbackBtn" aria-label="Feedback: report a problem with this tool"><svg viewBox="0 0 24 24"><path d="M8 9h8M8 13h6"/><path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12z"/></svg>Feedback</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== settings panel ===== -->
+    <div class="ws-col ws-col-left" id="panel">
+      <div class="side-tabs" role="tablist" aria-label="Side bar">
+        <span class="side-tabs-pill" aria-hidden="true"></span>
+        <button type="button" role="tab" aria-selected="true" data-side="tool">Logo Grid</button>
+        <button type="button" role="tab" aria-selected="false" data-side="tools">All tools</button>
+      </div>
+
+      <div class="side-tool" id="sideTool">
+        <section class="ws-settings" aria-labelledby="ws-settings-h">
+          <div class="ws-step">
+            <h2 id="ws-settings-h">Grids</h2>
+            <button type="button" class="reset-btn" id="resetBtn">Reset</button>
+          </div>
+          <div class="settings-body">
+
+            <!-- GRIDS -->
+            <div data-section="grids" class="section">
+              <div class="set-list">
+                <div class="row-field">
+                  <span class="lbl">Grid</span>
+                  <button type="button" class="grid-pick" data-layer="0" aria-haspopup="dialog" aria-expanded="false">
+                    <span class="gp-thumb" aria-hidden="true"></span><span class="gp-name"></span>
+                    <span class="gp-chev" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M9 6l6 6l-6 6"/></svg></span>
+                  </button>
+                </div>
+                <div class="slider" data-key="n" data-layer="0"></div>
+                <div class="slider" data-key="angle" data-layer="0"></div>
+                <div class="slider" data-key="turn" data-layer="0" data-label="Rotation" data-min="0" data-max="90" data-step="1" data-unit="°"></div>
+                <div class="slider" data-key="dx" data-layer="0" data-label="Shift right" data-min="-50" data-max="50" data-step="0.5" data-unit="%"></div>
+                <div class="slider" data-key="dy" data-layer="0" data-label="Shift down" data-min="-50" data-max="50" data-step="0.5" data-unit="%"></div>
+                <div class="slider" data-key="line" data-label="Line thickness" data-min="0.5" data-max="4" data-step="0.5" data-unit=" px" data-hint="How thick the grid lines are drawn on the canvas, and in an export with its grid."></div>
+                <div class="seg-field" data-key="followGrid" data-label="Logo follows the grid" data-hint="Off, changing the grid keeps the logo exactly as drawn. On, the logo moves, turns and resizes with the grid." data-options="No|Yes"></div>
+                <div class="grid2" id="grid2Block">
+                  <div class="g2-head"><span class="lbl">Grid 2</span><button type="button" class="hint-tip" data-hint="Stack a second grid on top, each with its own size, turn and shift. The cells of both grids cut each other." aria-label="About this setting">?</button></div>
+                  <button type="button" class="add-btn" id="addGrid2"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add a grid<span class="pro-tag">Pro</span></button>
+                  <div class="g2-body" id="grid2Body" hidden>
+                    <button type="button" class="grid-pick" data-layer="1" aria-haspopup="dialog" aria-expanded="false">
+                      <span class="gp-thumb" aria-hidden="true"></span><span class="gp-name"></span>
+                      <span class="gp-chev" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M9 6l6 6l-6 6"/></svg></span>
+                    </button>
+                    <div class="slider" data-key="n" data-layer="1"></div>
+                    <div class="slider" data-key="angle" data-layer="1"></div>
+                    <div class="slider" data-key="turn" data-layer="1" data-label="Rotation" data-min="0" data-max="90" data-step="1" data-unit="°"></div>
+                    <div class="slider" data-key="dx" data-layer="1" data-label="Shift right" data-min="-50" data-max="50" data-step="0.5" data-unit="%"></div>
+                    <div class="slider" data-key="dy" data-layer="1" data-label="Shift down" data-min="-50" data-max="50" data-step="0.5" data-unit="%"></div>
+                    <button type="button" class="link-btn danger" id="removeGrid2"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12M9 7v-3h6v3"/></svg>Remove grid 2</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SHAPES -->
+            <div data-section="shapes" class="section">
+              <div class="set-list">
+                <div class="shape-add">
+                  <button type="button" data-add="line"><span class="sa-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M4 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M16 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M7.5 16.5l9 -9"/></svg></span><span>Line</span></button>
+                  <button type="button" data-add="rect"><span class="sa-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M4 4h16v16h-16z"/></svg></span><span>Rectangle</span></button>
+                  <button type="button" data-add="tri"><span class="sa-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M12 4.5l8.5 15h-17z"/></svg></span><span>Triangle</span></button>
+                  <button type="button" data-add="circle"><span class="sa-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/></svg></span><span>Circle</span></button>
+                </div>
+                <div class="seg-field" data-key="followShapes" data-label="Logo follows shapes" data-hint="Off, moving a shape keeps the logo as drawn. On, the filled cells reshape with it." data-options="No|Yes"></div>
+                <div class="shape-list" id="shapeList"></div>
+                <div class="shape-opts" id="shapeOpts" hidden>
+                  <div class="seg-field" data-key="extend" data-label="Extend to edges" data-options="No|Yes"></div>
+                  <div class="slider" data-key="shapeTurn" data-label="Rotation" data-min="0" data-max="359" data-step="1" data-unit="°"></div>
+                </div>
+                <p class="note" id="shapesNote">Add one above, or draw with Line (L), Rectangle (R), Triangle (T) or Circle (O). Shapes cut the cells they cross.</p>
+              </div>
+            </div>
+
+            <!-- STYLE -->
+            <div data-section="style" class="section">
+              <div class="set-list">
+                <div class="swatches" role="radiogroup" aria-label="Fill color" id="swatches"></div>
+                <div class="colors-head"><span class="lbl">Fill colors <span class="muted" id="colorCount">6 of 10</span></span></div>
+                <div class="bd-colors" id="colorRows"></div>
+                <button type="button" class="add-btn" id="addColor"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add a color</button>
+                <div class="seg-field" data-key="outline" data-label="Draw as" data-options="Filled|Outline"></div>
+                <div class="slider" data-key="stroke" data-label="Outline width" data-min="2" data-max="60" data-step="1" data-unit=""></div>
+                <div class="slider" data-key="radius" data-label="Corner radius" data-min="0" data-max="150" data-step="1" data-unit=""></div>
+                <div class="seg-field" data-key="roundInner" data-label="Round inner corners too" data-options="No|Yes"></div>
+                <p class="note">Corner radius rounds every corner where two straight edges meet. Curved edges stay as they are.</p>
+              </div>
+            </div>
+
+            <!-- LOGO -->
+            <div data-section="logo" class="section">
+              <div class="set-list">
+                <div class="seg-field" data-key="exportMode" data-label="Export" data-options="Logo only|Whole square|On its grid"></div>
+                <div class="seg-field" data-key="bg" data-label="Background" data-options="None|Color"></div>
+                <div class="bg-color-row" id="bgColorRow" hidden>
+                  <label class="color-chip"><input type="color" id="bgColor" value="#ffffff" /><span id="bgColorSwatch"></span></label>
+                  <input type="text" class="hex" id="bgHex" maxlength="7" spellcheck="false" value="#FFFFFF" aria-label="Background hex code" />
+                </div>
+                <div class="slider" data-key="room" data-label="Room round it" data-min="0" data-max="40" data-step="1" data-unit="%"></div>
+                <div class="logo-actions">
+                  <button type="button" class="act-btn" id="saveLib"><svg class="ico" viewBox="0 0 24 24"><path d="M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2"/><path d="M10 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M14 4l0 4l-6 0l0 -4"/></svg>Save to Brand Library</button>
+                  <button type="button" class="act-btn" id="iconPack" disabled><svg class="ico" viewBox="0 0 24 24"><path d="M4 4h6v6h-6zM14 4h6v6h-6zM4 14h6v6h-6zM17 17m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg>Open in Icon Pack</button>
+                  <button type="button" class="act-btn" id="clearLogo" disabled><svg class="ico" viewBox="0 0 24 24"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg>Clear the logo</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="pro-card" id="proCard" aria-label="One Design Pro">
+          <div class="pro-card-top"><span class="pro-tag">Pro</span><button type="button" class="pro-card-close" id="proClose" aria-label="Close"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg></button></div>
+          <b class="pro-card-title">Everything, with Pro</b>
+          <p class="pro-card-line">Every tool and style, 4K and video exports, bigger batches, your Brand Library and Workflows.</p>
+          <a class="pro-card-btn" href="https://one.design/pricing" target="_blank" rel="noopener">Upgrade<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 18l6 -6M13 6l6 6"/></svg></a>
+        </aside>
+      </div>
+
+      <div class="side-tools" id="sideTools" hidden></div>
+    </div>
+
+    <!-- ===== rail ===== -->
+    <div class="ws-rail">
+      <div class="panel-rail" role="tablist" aria-orientation="vertical" aria-label="Settings">
+        <button type="button" role="tab" aria-selected="true" data-rail="grids"><span class="rail-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v1a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2l0 -1"/><path d="M4 15a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2l0 -3"/><path d="M14 6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2l0 -12"/></svg></span><span>Grids</span></button>
+        <button type="button" role="tab" aria-selected="false" data-rail="shapes"><span class="rail-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"/><path d="M13.5 6.5l4 4"/></svg></span><span>Shapes</span></button>
+        <button type="button" role="tab" aria-selected="false" data-rail="style"><span class="rail-ico"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 13l10 -10"/><path d="M5 19l14 -14"/><path d="M11 21l10 -10"/></svg></span><span>Style</span></button>
+        <button type="button" role="tab" aria-selected="false" data-rail="logo"><span class="rail-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l-4 7h8l-4 -7"/><path d="M14 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"/></svg></span><span>Logo</span></button>
+      </div>
+      <button type="button" class="panel-toggle" id="panelToggle" aria-label="Hide panel" aria-pressed="false" data-tip="Hide panel" data-tip-pos="left"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M12.5 4v12"/><path d="M7 8l2 2-2 2"/></svg></button>
+    </div>
+  </div>
+</main>
+
+<nav class="related-row" aria-label="Related">
+  <p><span class="guide-kind">Related tools</span>
+    <a href="https://one.design/backdrop" target="_blank" rel="noopener">Backdrop</a>
+    <a href="https://one.design/pixel-lab" target="_blank" rel="noopener">Pixel Lab</a>
+    <a href="https://one.design/bento" target="_blank" rel="noopener">Bento</a>
+    <a href="https://one.design/store-shots" target="_blank" rel="noopener">Store Shots</a>
+  </p>
+</nav>
+<footer class="footer" id="footer"></footer>
+</div></div>
+
+<!-- grid picker sheet -->
+<div class="sheet" id="gridSheet" role="dialog" aria-label="Choose a grid" data-open="false" hidden>
+  <div class="sheet-head"><h2>Choose a grid</h2><button type="button" class="icon-btn" id="sheetClose" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg></button></div>
+  <div class="sheet-search"><label><svg class="ico" viewBox="0 0 24 24"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg><input type="search" id="gridSearch" placeholder="Search grids" aria-label="Search grids" /></label></div>
+  <div class="sheet-body" id="sheetBody"></div>
+</div>
+
+<!-- dialogs -->
+<div class="modal" id="howtoModal" hidden><div class="modal-card" role="dialog" aria-labelledby="howtoH"><div class="modal-head"><h2 id="howtoH">How to use Logo Grid</h2><button type="button" class="icon-btn" data-close-modal aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg></button></div><div class="modal-body" id="howtoBody"></div></div></div>
+<div class="modal" id="libModal" hidden><div class="modal-card" role="dialog" aria-labelledby="libH"><div class="modal-head"><h2 id="libH">Brand Library</h2><button type="button" class="icon-btn" data-close-modal aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg></button></div><div class="modal-body" id="libBody"></div></div></div>
+<div class="menu ctx-menu" id="ctxMenu" role="menu" hidden></div>
+<input type="color" id="hiddenColor" class="sr-only" tabindex="-1" aria-hidden="true" />
+<div class="float-tip" id="floatTip" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
